@@ -378,7 +378,7 @@ nav a:hover::after {
 .hero-content {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 5rem 2rem 4rem;
+    padding: 3rem 2rem 2.5rem;
     display: grid;
     grid-template-columns: 1.1fr 0.9fr;
     gap: 4rem;
@@ -654,7 +654,7 @@ nav a:hover::after {
 .hero-band-inner {
     max-width: 1400px;
     margin: 0 auto;
-    padding: 1.6rem 2rem;
+    padding: 1.1rem 2rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 2rem;
@@ -730,7 +730,7 @@ nav a:hover::after {
     z-index: 1;
     background: var(--bg);
     border-bottom: 1px solid var(--border);
-    padding: 1.75rem 0;
+    padding: 1rem 0;
 }
 
 .logo-strip .work-logos {
@@ -1004,8 +1004,10 @@ nav a:hover::after {
     height: 80px;
 }
 
+/* Full colour all the time (no grayscale-until-hover). */
 .work-logos .logo-marquee-track img {
-    opacity: 0.8;
+    filter: none;
+    opacity: 1;
 }
 
 .logo-marquee:hover .logo-marquee-track {
