@@ -2,7 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="Data Science Dynamics | Machine Learning & Analytics Consulting">
+<Layout
+  title="Data Science Dynamics | Machine Learning & Analytics Consulting"
+  description="Machine learning consulting for clinical and research teams: prediction models, external validation, calibration and fairness audits, reproducible pipelines, and open-source tools like EDA Toolkit."
+>
   <!-- Hero -->
   <section class="hero">
     <div class="hero-content">
@@ -113,11 +116,11 @@ import Layout from "../layouts/Layout.astro";
         <h2>Specialized data science services</h2>
         <p>
           From exploratory analysis to deployed models and the tooling in
-          between. Open any card for the specifics.
+          between. Pick a service for the details.
         </p>
       </div>
       <div class="services-grid">
-        <button type="button" class="service-card" data-modal="ml">
+        <a class="service-card" href="/services/machine-learning/">
           <span class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
           </span>
@@ -127,8 +130,8 @@ import Layout from "../layouts/Layout.astro";
             data and problem, benchmarked against baselines before they ship.
           </p>
           <span class="service-card-cta">Explore <span class="cta-arrow">&rarr;</span></span>
-        </button>
-        <button type="button" class="service-card" data-modal="eda">
+        </a>
+        <a class="service-card" href="/services/exploratory-data-analysis/">
           <span class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg>
           </span>
@@ -138,8 +141,8 @@ import Layout from "../layouts/Layout.astro";
             tell you what is in the data before anything is built on it.
           </p>
           <span class="service-card-cta">Explore <span class="cta-arrow">&rarr;</span></span>
-        </button>
-        <button type="button" class="service-card" data-modal="dataeng">
+        </a>
+        <a class="service-card" href="/services/data-engineering-bi/">
           <span class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>
           </span>
@@ -149,8 +152,8 @@ import Layout from "../layouts/Layout.astro";
             the numbers are current and people actually use them.
           </p>
           <span class="service-card-cta">Explore <span class="cta-arrow">&rarr;</span></span>
-        </button>
-        <button type="button" class="service-card" data-modal="tools">
+        </a>
+        <a class="service-card" href="/services/custom-tools/">
           <span class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 9l-3-3-2.3 1.3z"/><path d="M12 12l-8.5 8.5a1.5 1.5 0 0 0 2 2L14 14"/></svg>
           </span>
@@ -160,8 +163,8 @@ import Layout from "../layouts/Layout.astro";
             pipelines built to production standards and documented for handoff.
           </p>
           <span class="service-card-cta">Explore <span class="cta-arrow">&rarr;</span></span>
-        </button>
-        <button type="button" class="service-card" data-modal="training">
+        </a>
+        <a class="service-card" href="/services/training/">
           <span class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8l10-5 10 5-10 5z"/><path d="M6 10v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/><path d="M22 8v6"/></svg>
           </span>
@@ -171,8 +174,8 @@ import Layout from "../layouts/Layout.astro";
             machine learning, taught by people who teach for a living.
           </p>
           <span class="service-card-cta">Explore <span class="cta-arrow">&rarr;</span></span>
-        </button>
-        <button type="button" class="service-card" data-modal="research">
+        </a>
+        <a class="service-card" href="/services/research-collaboration/">
           <span class="service-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v5l5 9a2 2 0 0 1-1.8 3H5.8A2 2 0 0 1 4 17l5-9z"/><path d="M8 15h8"/></svg>
           </span>
@@ -182,7 +185,7 @@ import Layout from "../layouts/Layout.astro";
             co-authorship where it fits.
           </p>
           <span class="service-card-cta">Explore <span class="cta-arrow">&rarr;</span></span>
-        </button>
+        </a>
       </div>
     </section>
   </div>
@@ -621,173 +624,12 @@ import Layout from "../layouts/Layout.astro";
     </section>
   </div>
 
-  <!-- Service Modals -->
-  <div
-    class="modal-overlay"
-    id="modalOverlay"
-    onclick="closeModalOutside(event)"
-  >
-    <div class="modal">
-      <button class="modal-close" onclick="closeModal()">&#10005;</button>
-      <div class="modal-body">
-        <h2 id="modalTitle"></h2>
-        <p id="modalDesc"></p>
-        <div class="modal-section-title">What We Offer</div>
-        <ul id="modalOffers"></ul>
-        <div class="modal-section-title">Why Choose Us</div>
-        <ul id="modalWhy"></ul>
-        <div class="modal-cta">
-          <a href="#contact" class="btn btn-primary" onclick="closeModal()"
-            >Let's Talk</a
-          >
-          <span>Get a free consultation</span>
-        </div>
-      </div>
-    </div>
-  </div>
 </Layout>
 
 <script is:inline>
-  const modalData = {
-    ml: {
-      title: "Machine Learning Applications",
-      desc: "We build custom ML pipelines end to end, from feature engineering and model selection through evaluation and production deployment. Our priority is picking the right approach for your problem and proving it works, not reaching for the trendiest model.",
-      offers: [
-        "Predictive models for classification, regression, and forecasting, matched to your data and problem",
-        "Automated model selection and tuning, so results are systematic and repeatable rather than hand-tuned guesswork",
-        "Rigorous evaluation and validation, so you know a model works before it ships",
-        "Reproducible pipelines with experiment tracking, so results hold up and can be handed off",
-        "Deployment-ready delivery that fits into your existing workflow",
-      ],
-      why: [
-        "We benchmark candidate approaches against each other to identify the right one, rather than defaulting to a favorite",
-        "Every model is measured against naive baselines, so you never pay for complexity that does not earn its keep",
-        "Built on our own tooling (the model_tuner library) for systematic, auditable tuning",
-        "Methods grounded in rigorous evaluation, the same standard we hold in published research",
-      ],
-    },
-    eda: {
-      title: "Exploratory Data Analysis",
-      desc: "Before any model is built, the data needs to be understood. Our EDA services uncover patterns, detect anomalies, assess distributions, and produce publication-quality visualizations that drive informed decision-making.",
-      offers: [
-        "Comprehensive statistical summaries and distribution analysis",
-        "Correlation analysis and multivariate relationship exploration",
-        "Anomaly and outlier detection with contextual interpretation",
-        "Interactive dashboards and publication-ready visualizations",
-        "Data quality audits and cleaning recommendations",
-      ],
-      why: [
-        "Authors of a production-grade EDA toolkit (contracted for Taylor & Francis publication)",
-        "Background in building interactive visualization websites",
-        "Expertise in bridging raw data and actionable business insight",
-        "Rigorous methodology grounded in statistical best practices",
-      ],
-    },
-    dataeng: {
-      title: "Data Engineering & Business Intelligence",
-      desc: "Good analysis starts with clean, reliable data. We build the pipelines, warehouses, and dashboards that move your data from raw and scattered to structured, trustworthy, and ready to act on.",
-      offers: [
-        "ETL and ELT pipelines that ingest, clean, and transform data on a schedule",
-        "Data warehouse design and modeling for analytics at scale",
-        "Interactive Tableau and BI dashboards built around the decisions you actually make",
-        "Automated data-quality checks and validation, so errors surface before they reach a report",
-        "SQL, Python, and R workflows documented and built to hand off",
-      ],
-      why: [
-        "Years of hands-on experience in data warehousing and large-scale data management",
-        "Production BI and reporting practice: Tableau dashboards, ETL workflows, and validation pipelines",
-        "Reproducible, well-documented builds you can maintain after we leave",
-        "The same engineering rigor we bring to our published research tooling",
-      ],
-    },
-    tools: {
-      title: "Custom Tool Development",
-      desc: "We design and build Python libraries, analytical frameworks, and automated pipelines specifically for your workflows. Our tools are open-source ready, well-documented, and built to production standards.",
-      offers: [
-        "Custom Python packages, documented and tested to production standards",
-        "Model diagnostics: residual analysis and fit checks that surface where a model breaks",
-        "Explainability built in, so you can see why a model made a call, not just what it predicted",
-        "Automated evaluation pipelines with statistical rigor",
-        "Experiment tracking and model versioning so results are reproducible",
-      ],
-      why: [
-        "Built model_metrics: a full-featured model evaluation library",
-        "Refactored 3,800+ line codebases into clean modular architectures",
-        "Open-source mindset: documented, tested, and reusable",
-        "Tools designed for researchers and practitioners alike",
-      ],
-    },
-    training: {
-      title: "Training & Education",
-      desc: "We deliver hands-on training programs and workshops that bridge the gap between theory and practice. Whether for corporate teams or academic settings, our curriculum is built around real-world projects and industry-standard tools.",
-      offers: [
-        "Data science fundamentals: from statistics to machine learning",
-        "Hands-on Python workshops",
-        "Corporate training on predictive modeling and analytics",
-        "University-level course design and curriculum development",
-        "JupyterCon-style tutorial sessions and conference workshops",
-      ],
-      why: [
-        "Active adjunct professors at top universities",
-        "Teaching experience across data analytics, statistics, and ML",
-        "Curriculum grounded in current industry practice, not just textbooks",
-        "Engaging, project-based learning approach",
-      ],
-    },
-    research: {
-      title: "Research Collaboration",
-      desc: "We partner with academic institutions and research teams to tackle complex analytical challenges. From study design through publication, we bring methodological rigor and machine learning expertise to collaborative projects.",
-      offers: [
-        "Co-design of analytical frameworks for social science and applied research studies",
-        "Machine learning applied to conflict data and social science research",
-        "Temporal validation strategies for time-sensitive research questions",
-        "Statistical methodology consulting (survival analysis, causal inference)",
-        "Co-authorship and support through the full publication process",
-      ],
-      why: [
-        "Active publications in peer-reviewed ML and applied research journals",
-        "Experience with ACLED conflict data and geospatial analysis",
-        "Rigorous approach to temporal validation and avoiding data leakage",
-        "Collaborative mindset: we integrate seamlessly with your team",
-      ],
-    },
-  };
-
-  function openModal(key) {
-    const data = modalData[key];
-    document.getElementById("modalTitle").textContent = data.title;
-    document.getElementById("modalDesc").textContent = data.desc;
-    document.getElementById("modalOffers").innerHTML = data.offers
-      .map((item) => `<li>${item}</li>`)
-      .join("");
-    document.getElementById("modalWhy").innerHTML = data.why
-      .map((item) => `<li>${item}</li>`)
-      .join("");
-    document.getElementById("modalOverlay").classList.add("active");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeModal() {
-    document.getElementById("modalOverlay").classList.remove("active");
-    document.body.style.overflow = "";
-  }
-
-  function closeModalOutside(e) {
-    if (e.target === document.getElementById("modalOverlay")) closeModal();
-  }
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") closeModal();
-  });
-
-  document.querySelectorAll("[data-modal]").forEach((btn) => {
-    btn.addEventListener("click", () => openModal(btn.dataset.modal));
-  });
-
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener("click", function (e) {
       e.preventDefault();
-      closeModal();
       const target = document.querySelector(this.getAttribute("href"));
       if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });

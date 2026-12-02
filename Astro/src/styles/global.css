@@ -772,6 +772,11 @@ nav a:hover::after {
     transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Cards are links to the service pages. */
+a.service-card {
+    text-decoration: none;
+}
+
 .service-card:hover,
 .service-card:focus-visible {
     border-color: var(--electric);

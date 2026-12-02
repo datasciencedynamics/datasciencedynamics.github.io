@@ -1,0 +1,85 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { services } from "../../data/services";
+
+const site = Astro.site!.toString().replace(/\/$/, "");
+const jsonLd = [
+  {
+    "@type": "ItemList",
+    name: "Data Science Dynamics services",
+    itemListElement: services.map((s, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      name: s.name,
+      url: `${site}/services/${s.slug}/`,
+    })),
+  },
+];
+---
+
+<Layout
+  title="Services | Data Science Dynamics"
+  description="Machine learning, exploratory data analysis, data engineering and BI, custom Python tools, training, and research collaboration from Data Science Dynamics."
+  jsonLd={jsonLd}
+>
+  <section class="svc-index">
+    <span class="section-tag">What we do</span>
+    <h1>Data science services</h1>
+    <p class="lead">
+      From exploratory analysis to deployed models and the tooling in between.
+      Pick a service for the details.
+    </p>
+    <div class="services-grid">
+      {
+        services.map((s) => (
+          <a class="service-card" href={`/services/${s.slug}/`}>
+            <h2>{s.name}</h2>
+            <p>{s.summary}</p>
+            <span class="service-card-cta">
+              Learn more <span class="cta-arrow">&rarr;</span>
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .svc-index {
+    margin-top: var(--header-h);
+    padding: 3rem 2rem 6rem;
+    max-width: 1400px;
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(2rem, 4vw, 2.9rem);
+    color: var(--heading);
+    font-weight: 600;
+    margin: 0.75rem 0 1rem;
+  }
+
+  .lead {
+    font-size: 1.12rem;
+    color: var(--text-light);
+    margin-bottom: 2.5rem;
+    max-width: 60ch;
+    line-height: 1.6;
+  }
+
+  .service-card {
+    text-decoration: none;
+  }
+
+  .service-card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--heading);
+  }
+</style>
