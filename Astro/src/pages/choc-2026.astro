@@ -5,8 +5,12 @@ import Layout from "../layouts/Layout.astro";
 // kind / fullKind: "pdf" renders an embedded viewer, "image" renders an <img>.
 const items = [
   {
-    src: "/files/PLDSC_2026_Reproducible_Exploratory_Data_Analysis_Frameworks_for_Pediatric_and_Lifespan_Clinical_Research.pdf",
-    kind: "pdf",
+    // Still image for the card (an embedded PDF shows Chrome's scrollbar);
+    // clicking still opens the full PDF in the lightbox.
+    src: "/images/PLDSC_2026_Poster_thumb.webp",
+    width: 1000,
+    height: 750,
+    kind: "image",
     full: "/files/PLDSC_2026_Reproducible_Exploratory_Data_Analysis_Frameworks_for_Pediatric_and_Lifespan_Clinical_Research.pdf",
     fullKind: "pdf",
     title: "Poster",
