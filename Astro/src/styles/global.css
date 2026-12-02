@@ -959,6 +959,56 @@ nav a:hover::after {
     margin-left: auto;
 }
 
+/* Scrolling "Presented at" logos. The track holds two identical sets and
+   slides left by half its width, so the loop never shows a seam. */
+.logo-marquee {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, black 8%, black 92%, transparent 100%);
+}
+
+.logo-marquee-track {
+    display: flex;
+    align-items: center;
+    gap: 5rem;
+    width: max-content;
+    padding-right: 5rem;
+    animation: logo-marquee-scroll 40s linear infinite;
+}
+
+/* Wordmarks and square badges at different heights so they read as the
+   same visual size. */
+.work-logos .logo-marquee-track img.logo-wide {
+    height: 76px;
+}
+
+.work-logos .logo-marquee-track img.logo-square {
+    height: 96px;
+}
+
+.work-logos .logo-marquee-track img {
+    opacity: 0.8;
+}
+
+.logo-marquee:hover .logo-marquee-track {
+    animation-play-state: paused;
+}
+
+.logo-marquee-track a {
+    flex-shrink: 0;
+}
+
+@keyframes logo-marquee-scroll {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
 .text-link {
     color: var(--accent-text);
     font-weight: 600;
@@ -1699,6 +1749,24 @@ footer {
     .work-logos .text-link {
         margin-left: 0;
         width: 100%;
+    }
+
+    .logo-marquee {
+        flex-basis: 100%;
+    }
+
+    .logo-marquee-track {
+        gap: 2.5rem;
+        padding-right: 2.5rem;
+        animation-duration: 25s;
+    }
+
+    .work-logos .logo-marquee-track img.logo-wide {
+        height: 48px;
+    }
+
+    .work-logos .logo-marquee-track img.logo-square {
+        height: 60px;
     }
 
     .modal {
