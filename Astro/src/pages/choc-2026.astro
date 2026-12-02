@@ -50,14 +50,24 @@ const items = [
         Pediatric Type 1 Diabetes Case Study
       </h1>
       <p class="authors">Leonid Shpaner<sup>1</sup> | Oscar Gil<sup>2</sup></p>
-      <a
-        class="poster-btn"
-        href="/files/PLDSC_2026_Reproducible_Exploratory_Data_Analysis_Frameworks_for_Pediatric_and_Lifespan_Clinical_Research.pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        PLDSC 2026 Poster (PDF Version)
-      </a>
+      <div class="hero-btns">
+        <a
+          class="poster-btn"
+          href="/files/PLDSC_2026_Reproducible_Exploratory_Data_Analysis_Frameworks_for_Pediatric_and_Lifespan_Clinical_Research.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          PLDSC 2026 Poster (PDF Version)
+        </a>
+        <a
+          class="poster-btn"
+          href="/files/PLDSC-2026-Digital-Booklet.pdf#page=52"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Conference Program (Poster #28)
+        </a>
+      </div>
     </div>
 
     <div class="choc-grid">
@@ -163,6 +173,12 @@ const items = [
 
   .authors sup {
     font-size: 0.7em;
+  }
+
+  .hero-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
   }
 
   .poster-btn {
