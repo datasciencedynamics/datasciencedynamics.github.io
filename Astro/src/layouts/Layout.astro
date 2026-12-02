@@ -14,17 +14,78 @@ export interface Props {
   title: string;
   description?: string;
   image?: string;
+  // Extra schema.org objects for this page (merged into the page's JSON-LD).
+  jsonLd?: Record<string, unknown>[];
 }
 
 const {
   title,
   description = "Data Science Dynamics offers expert data science consulting specializing in machine learning, predictive modeling, and advanced analytics for organizations across industries.",
   image = "/og-image.png",
+  jsonLd = [],
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const isHome = Astro.url.pathname === "/";
 const ogImage = new URL(image, Astro.site);
+
+// Structured data (schema.org) for search engines. The organization and its
+// founders go on every page; pages add their own objects via `jsonLd`.
+// sameAs links tie DSD and the founders to their profiles elsewhere, which is
+// what Google uses to connect entities (knowledge panels).
+const site = Astro.site!.toString().replace(/\/$/, "");
+const leon = {
+  "@type": "Person",
+  "@id": `${site}/#leon-shpaner`,
+  name: "Leonid Shpaner",
+  alternateName: "Leon Shpaner",
+  jobTitle: "Co-Founder",
+  url: "https://www.leonshpaner.com",
+  sameAs: [
+    "https://www.leonshpaner.com",
+    "https://github.com/lshpaner",
+    "https://www.youtube.com/@leotheprofessor",
+    "https://www.wikidata.org/wiki/Q136259545",
+  ],
+};
+const oscar = {
+  "@type": "Person",
+  "@id": `${site}/#oscar-gil`,
+  name: "Oscar Gil",
+  jobTitle: "Co-Founder",
+  url: "https://oscargildata.com",
+  sameAs: ["https://oscargildata.com"],
+};
+const organization = {
+  "@type": "Organization",
+  "@id": `${site}/#organization`,
+  name: "Data Science Dynamics",
+  url: `${site}/`,
+  logo: `${site}/data_science_dynamics_logo.svg`,
+  email: "info@datasciencedynamics.com",
+  description:
+    "Machine learning and analytics consultancy: clinical prediction models, model validation and calibration, reproducible data pipelines, and open-source tooling such as EDA Toolkit.",
+  founder: [{ "@id": leon["@id"] }, { "@id": oscar["@id"] }],
+  sameAs: [
+    "https://github.com/datasciencedynamics",
+    "https://www.instagram.com/datasciencedynamics",
+    "https://apps.datasciencedynamics.com",
+  ],
+};
+const graph = [organization, leon, oscar];
+if (isHome) {
+  graph.push({
+    "@type": "WebSite",
+    "@id": `${site}/#website`,
+    url: `${site}/`,
+    name: "Data Science Dynamics",
+    publisher: { "@id": organization["@id"] },
+  });
+}
+const structuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@graph": [...graph, ...jsonLd],
+});
 ---
 
 <!doctype html>
@@ -59,6 +120,7 @@ const ogImage = new URL(image, Astro.site);
     </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <script type="application/ld+json" set:html={structuredData} />
     <!-- particles.js is a classic (non-module) script: it relies on sloppy
          mode, so it is served as-is from /public rather than bundled.
          `defer` keeps it off the critical path. -->

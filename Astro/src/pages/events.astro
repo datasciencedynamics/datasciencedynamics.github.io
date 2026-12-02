@@ -38,7 +38,10 @@ const albums = ["All", ...new Set(photos.map((p) => p.album))];
 const showFilters = albums.length > 2;
 ---
 
-<Layout title="Event Gallery | Data Science Dynamics">
+<Layout
+  title="Event Gallery | Data Science Dynamics"
+  description="Photos from Data Science Dynamics talks, tutorials, and awards, including JupyterCon 2025, Bio-IT World, and the CHOC Pediatric and Lifespan Data Science Conference."
+>
   <section class="gallery-page">
     <div class="gallery-hero">
       <!-- <span class="section-tag">Out in the Field</span> -->
