@@ -988,20 +988,20 @@ nav a:hover::after {
 .logo-marquee-track {
     display: flex;
     align-items: center;
-    gap: 5rem;
+    gap: 6rem;
     width: max-content;
-    padding-right: 5rem;
+    padding-right: 6rem;
     animation: logo-marquee-scroll 40s linear infinite;
 }
 
 /* Wordmarks and square badges at different heights so they read as the
    same visual size. */
 .work-logos .logo-marquee-track img.logo-wide {
-    height: 76px;
+    height: 64px;
 }
 
 .work-logos .logo-marquee-track img.logo-square {
-    height: 96px;
+    height: 80px;
 }
 
 .work-logos .logo-marquee-track img {
