@@ -723,6 +723,22 @@ nav a:hover::after {
 }
 
 /* Services */
+/* Highlights logo strip, directly under the hero. Same row styles as
+   before; only the divider line and top margin are dropped here. */
+.logo-strip {
+    position: relative;
+    z-index: 1;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    padding: 1.75rem 0;
+}
+
+.logo-strip .work-logos {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+}
+
 .services-wrap {
     background: var(--bg);
     position: relative;
